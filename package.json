@@ -1,0 +1,20 @@
+{
+  "name": "lakatz",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c green,blue \"npm run dev -w @lakatz/web\" \"npm run dev -w @lakatz/api\"",
+    "build": "npm run build -w @lakatz/shared && npm run build -w @lakatz/api && npm run build -w @lakatz/web",
+    "test": "npm run test -w @lakatz/api",
+    "db:migrate": "npm run prisma:migrate -w @lakatz/api",
+    "db:seed": "npm run prisma:seed -w @lakatz/api",
+    "db:studio": "npm run prisma:studio -w @lakatz/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

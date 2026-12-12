@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lakatz
+      POSTGRES_USER: lakatz
+      POSTGRES_PASSWORD: lakatz
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lakatz -d lakatz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://lakatz:lakatz@postgres:5432/lakatz
+      CORS_ORIGIN: http://localhost:5173
+      UPLOAD_DIR: ./uploads
+    ports:
+      - "4000:4000"
+    volumes:
+      - api_uploads:/app/backend/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  api_uploads:

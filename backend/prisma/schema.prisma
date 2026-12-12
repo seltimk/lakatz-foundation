@@ -1,0 +1,535 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  CHURCH_OWNER
+  CHURCH_ADMIN
+  CHURCH_EDITOR
+  CHURCH_CONTENT_MANAGER
+  PLATFORM_ADMIN
+  SUPER_ADMIN
+}
+
+enum ChurchStatus {
+  PENDING
+  VERIFIED
+  SUSPENDED
+  REJECTED
+}
+
+enum PublishStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  UNPUBLISHED
+  SUSPENDED
+}
+
+model User {
+  id                  String             @id @default(cuid())
+  email               String             @unique
+  passwordHash        String
+  name                String
+  username            String             @unique
+  avatarUrl           String?
+  bio                 String?
+  role                UserRole           @default(USER)
+  suspended           Boolean            @default(false)
+  emailVerified       Boolean            @default(false)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  deletedAt           DateTime?
+  refreshTokens       RefreshToken[]
+  profile             Profile?
+  churchMemberships   ChurchMember[]
+  playlists           Playlist[]
+  downloads           Download[]
+  listeningHistory    ListeningHistory[]
+  viewingHistory      ViewingHistory[]
+  notifications       Notification[]
+  comments            Comment[]
+  likes               Like[]
+  reports             Report[]
+  follows             Follow[]
+  reversibleActions   ReversibleAction[]
+  auditLogs           AuditLog[]
+  reels               Reel[]
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  locale    String   @default("en-NG")
+  theme     String   @default("light")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Church {
+  id                 String         @id @default(cuid())
+  name               String
+  slug               String         @unique
+  officialEmail      String
+  phone              String?
+  country            String
+  location           String?
+  website            String?
+  logoUrl            String?
+  description        String?
+  leaderName         String?
+  status             ChurchStatus   @default(PENDING)
+  verificationDocs   Json?
+  socialLinks        Json?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  deletedAt          DateTime?
+  members            ChurchMember[]
+  sermons            Sermon[]
+  songs              Song[]
+  albums             Album[]
+  reels              Reel[]
+  books              Book[]
+  events             Event[]
+  preachers          Preacher[]
+}
+
+model ChurchMember {
+  id        String   @id @default(cuid())
+  churchId  String
+  userId    String
+  role      UserRole
+  createdAt DateTime @default(now())
+  church    Church   @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([churchId, userId])
+  @@index([userId])
+}
+
+model Preacher {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  bio       String?
+  imageUrl  String?
+  churchId  String?
+  church    Church?  @relation(fields: [churchId], references: [id])
+  sermons   Sermon[]
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Artist {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  bio       String?
+  imageUrl  String?
+  churchId  String?
+  songs     Song[]
+  albums    Album[]
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  kind      String
+  createdAt DateTime @default(now())
+  sermons   SermonCategory[]
+  books     BookCategory[]
+  songs     SongCategory[]
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  sermons   SermonTag[]
+  reels     ReelTag[]
+  createdAt DateTime @default(now())
+}
+
+model Album {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  coverUrl    String?
+  status      PublishStatus @default(DRAFT)
+  releaseDate DateTime?
+  artistId    String?
+  churchId    String?
+  artist      Artist?       @relation(fields: [artistId], references: [id])
+  church      Church?       @relation(fields: [churchId], references: [id])
+  songs       Song[]
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Song {
+  id           String         @id @default(cuid())
+  title        String
+  slug         String         @unique
+  audioUrl     String
+  coverUrl     String?
+  duration     Int
+  lyrics       String?
+  status       PublishStatus  @default(DRAFT)
+  publishedAt  DateTime?
+  artistId     String?
+  albumId      String?
+  churchId     String?
+  artist       Artist?        @relation(fields: [artistId], references: [id])
+  album        Album?         @relation(fields: [albumId], references: [id])
+  church       Church?        @relation(fields: [churchId], references: [id])
+  categories   SongCategory[]
+  playlistItems PlaylistTrack[]
+  listeningHistory ListeningHistory[]
+  downloads    Download[]
+  deletedAt    DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([title])
+  @@index([publishedAt])
+}
+
+model SongCategory {
+  songId     String
+  categoryId String
+  song       Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  @@id([songId, categoryId])
+}
+
+model Sermon {
+  id           String           @id @default(cuid())
+  title        String
+  slug         String           @unique
+  description  String?
+  coverUrl     String?
+  audioUrl     String?
+  videoUrl     String?
+  duration     Int?
+  language     String           @default("English")
+  preachedAt   DateTime?
+  status       PublishStatus    @default(DRAFT)
+  publishedAt  DateTime?
+  preacherId   String?
+  churchId     String?
+  preacher     Preacher?        @relation(fields: [preacherId], references: [id])
+  church       Church?          @relation(fields: [churchId], references: [id])
+  bibleRefs    String[]
+  categories   SermonCategory[]
+  tags         SermonTag[]
+  listeningHistory ListeningHistory[]
+  downloads    Download[]
+  deletedAt    DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([title])
+  @@index([publishedAt])
+  @@index([preachedAt])
+}
+
+model SermonCategory {
+  sermonId   String
+  categoryId String
+  sermon     Sermon   @relation(fields: [sermonId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  @@id([sermonId, categoryId])
+}
+
+model SermonTag {
+  sermonId String
+  tagId    String
+  sermon   Sermon @relation(fields: [sermonId], references: [id], onDelete: Cascade)
+  tag      Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([sermonId, tagId])
+}
+
+model Reel {
+  id          String        @id @default(cuid())
+  title       String
+  description String?
+  videoUrl    String
+  thumbnailUrl String?
+  captionsUrl String?
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?
+  allowDownload Boolean     @default(false)
+  churchId    String?
+  creatorId   String?
+  church      Church?       @relation(fields: [churchId], references: [id])
+  creator     User?         @relation(fields: [creatorId], references: [id])
+  tags        ReelTag[]
+  viewingHistory ViewingHistory[]
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model ReelTag {
+  reelId String
+  tagId  String
+  reel   Reel @relation(fields: [reelId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([reelId, tagId])
+}
+
+model Book {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  author      String
+  description String?
+  coverUrl    String?
+  fileUrl     String
+  fileFormat  String
+  fileSize    Int
+  language    String        @default("English")
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?
+  churchId    String?
+  church      Church?       @relation(fields: [churchId], references: [id])
+  categories  BookCategory[]
+  downloads   Download[]
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([title])
+  @@index([author])
+}
+
+model BookCategory {
+  bookId     String
+  categoryId String
+  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  @@id([bookId, categoryId])
+}
+
+model Playlist {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  coverUrl    String?
+  isPublic    Boolean         @default(false)
+  ownerId     String
+  owner       User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  tracks      PlaylistTrack[]
+  deletedAt   DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model PlaylistTrack {
+  id         String   @id @default(cuid())
+  playlistId String
+  songId     String
+  position   Int
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  song       Song     @relation(fields: [songId], references: [id], onDelete: Cascade)
+  @@unique([playlistId, songId])
+  @@index([playlistId, position])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  body      String
+  authorId  String
+  parentId  String?
+  resourceType String
+  resourceId String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id])
+  replies   Comment[] @relation("CommentReplies")
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([resourceType, resourceId])
+}
+
+model Like {
+  id           String @id @default(cuid())
+  userId       String
+  resourceType String
+  resourceId   String
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  @@unique([userId, resourceType, resourceId])
+  @@index([resourceType, resourceId])
+}
+
+model Follow {
+  id           String @id @default(cuid())
+  followerId   String
+  resourceType String
+  resourceId   String
+  follower     User   @relation(fields: [followerId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  @@unique([followerId, resourceType, resourceId])
+  @@index([resourceType, resourceId])
+}
+
+model SavedContent {
+  id           String @id @default(cuid())
+  userId       String
+  resourceType String
+  resourceId   String
+  createdAt    DateTime @default(now())
+  @@unique([userId, resourceType, resourceId])
+}
+
+model ListeningHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  songId    String?
+  sermonId  String?
+  progress  Int      @default(0)
+  duration  Int      @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  song      Song?    @relation(fields: [songId], references: [id])
+  sermon    Sermon?  @relation(fields: [sermonId], references: [id])
+
+  @@index([userId, updatedAt])
+}
+
+model ViewingHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  reelId    String
+  progress  Int      @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reel      Reel     @relation(fields: [reelId], references: [id])
+
+  @@index([userId, updatedAt])
+}
+
+model Download {
+  id           String   @id @default(cuid())
+  userId       String
+  resourceType String
+  resourceId   String
+  songId       String?
+  sermonId     String?
+  bookId       String?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  song         Song?    @relation(fields: [songId], references: [id])
+  sermon       Sermon?  @relation(fields: [sermonId], references: [id])
+  book         Book?    @relation(fields: [bookId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  type      String
+  resourceId String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  reporterId   String
+  resourceType String
+  resourceId   String
+  reason       String
+  status       String   @default("OPEN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  reporter     User     @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  title     String
+  description String?
+  startsAt  DateTime
+  venue     String?
+  churchId  String
+  church    Church   @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  administratorId String?
+  action       String
+  resourceType String
+  resourceId   String?
+  previous     Json?
+  next         Json?
+  reason       String?
+  ipAddress    String?
+  createdAt    DateTime @default(now())
+  administrator User?  @relation(fields: [administratorId], references: [id])
+
+  @@index([resourceType, resourceId])
+  @@index([createdAt])
+}
+
+model ReversibleAction {
+  id            String   @id @default(cuid())
+  administratorId String
+  actionType    String
+  resourceType  String
+  resourceId    String
+  previousState Json
+  newState      Json
+  reversedAt    DateTime?
+  canUndo       Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  administrator User     @relation(fields: [administratorId], references: [id])
+
+  @@index([administratorId, createdAt])
+  @@index([resourceType, resourceId])
+}
+
+model PlatformSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,28 @@
+import { useQuery } from "@tanstack/react-query";
+import { Play } from "lucide-react";
+import { api } from "../api";
+import { usePlayer } from "../store/player";
+
+type Song = { id: string; title: string; audioUrl: string; duration: number; artist?: { name: string } };
+
+export default function MusicPage() {
+  const { data, isLoading, isError } = useQuery({ queryKey: ["music"], queryFn: () => api<Song[]>("/api/catalog/songs") });
+  return (
+    <div className="page">
+      <div className="page-heading"><p className="eyebrow">Gospel music</p><h1>Music</h1></div>
+      {isLoading && <div className="list-skeleton"><div /><div /><div /></div>}
+      {isError && <div className="empty-state">Unable to load music.</div>}
+      {data && <div className="track-list">
+        {data.map((song, index) => (
+          <article className="track-row" key={song.id}>
+            <button className="track-play" onClick={() => usePlayer.getState().setQueue(data.map(item => ({ id: item.id, title: item.title, artist: item.artist?.name || "Lakatz artist", audioUrl: item.audioUrl, duration: item.duration })), index)} aria-label={`Play ${song.title}`}><Play size={16} fill="currentColor" /></button>
+            <div className="track-art">{song.title.slice(0,1)}</div>
+            <div className="track-name"><strong>{song.title}</strong><span>{song.artist?.name || "Lakatz artist"}</span></div>
+            <span>{Math.floor(song.duration / 60)}:{String(song.duration % 60).padStart(2, "0")}</span>
+          </article>
+        ))}
+        {!data.length && <div className="empty-state">No songs have been published yet.</div>}
+      </div>}
+    </div>
+  );
+}
