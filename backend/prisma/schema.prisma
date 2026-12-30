@@ -383,6 +383,7 @@ model Like {
   userId       String
   resourceType String
   resourceId   String
+  reaction     String @default("like")
   user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())
   @@unique([userId, resourceType, resourceId])

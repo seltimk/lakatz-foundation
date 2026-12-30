@@ -4,9 +4,9 @@ Lakatz is a Christian digital media and community monorepo with a React consumer
 
 ## Architecture
 
-- `frontend/`: React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Zustand.
-- `backend/`: Express, TypeScript, Prisma, JWT authentication and role-based middleware.
-- `packages/shared`: shared Zod schemas and generated shared TypeScript declarations.
+- `frontend/`: React JSX, JavaScript, Vite, Tailwind CSS, React Router, TanStack Query, Zustand.
+- `backend/`: Express, JavaScript, Prisma, JWT authentication and role-based middleware.
+- `packages/shared`: shared JavaScript Zod schemas.
 - `docker-compose.yml`: PostgreSQL and API services plus named media storage volume.
 
 ## Database relationships
@@ -23,6 +23,9 @@ External services not yet configured include production object storage (S3/R2/Cl
 
 ```bash
 npm install
+cp .env.example .env
+# Set JWT_ACCESS_SECRET to a unique random value (for example, `openssl rand -base64 48`),
+# and set ADMIN_EMAIL and ADMIN_PASSWORD (12-72 characters) in .env before continuing.
 docker compose up -d postgres
 npm run db:migrate
 npm run db:seed
@@ -33,11 +36,10 @@ Web: `http://localhost:5173`
 
 API: `http://localhost:4000/api`
 
-Seed administrator: `admin@lakatz.local`
-
-Seed password: `Lakatz!2026`
-
-The seed administrator is for local development only. Change or remove seeded credentials in deployed environments.
+The seed command creates or updates the `SUPER_ADMIN` account using `ADMIN_EMAIL` and
+`ADMIN_PASSWORD` from `.env`. Sign in at `/auth`, then open `/admin` for the platform
+dashboard or `/church` for the church workspace. Never reuse development credentials
+in a deployed environment.
 
 ## API documentation
 

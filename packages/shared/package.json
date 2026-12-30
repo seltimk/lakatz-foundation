@@ -3,21 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./src/index.js",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+    ".": "./src/index.js"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "node --check src/index.js"
   },
   "dependencies": {
     "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "typescript": "^5.7.3"
   }
 }
