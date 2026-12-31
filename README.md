@@ -1,6 +1,6 @@
-# Lakatz
+# Christo
 
-Lakatz is a Christian digital media and community monorepo with a React consumer application, Express REST API, PostgreSQL/Prisma database, and Docker Compose local infrastructure.
+Christo is a Christian digital media and community monorepo with a React consumer application, Express REST API, PostgreSQL/Prisma database, and Docker Compose local infrastructure.
 
 ## Architecture
 

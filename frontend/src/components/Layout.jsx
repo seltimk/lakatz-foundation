@@ -19,9 +19,9 @@ export default function Layout() {
     const signedIn = Boolean(localStorage.getItem("lakatz_access"));
     return (<div className="app-shell">
       <aside className="sidebar">
-        <NavLink to="/" className="brand" aria-label="Lakatz home">
-          <span className="brand-mark">L</span>
-          <span>Lakatz</span>
+        <NavLink to="/" className="brand" aria-label="Christo home">
+          <span className="brand-mark">C</span>
+          <span>Christo</span>
         </NavLink>
         <nav className="side-nav" aria-label="Primary navigation">
           {navigation.map(({ to, label, icon: Icon }) => (<NavLink key={to} to={to} end={to === "/"}>
@@ -39,7 +39,7 @@ export default function Layout() {
         <header className="topbar">
           <label className="search-box">
             <Search size={18}/>
-            <input aria-label="Search Lakatz" placeholder="Search music, sermons, books..." value={search} onChange={event => setSearch(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && search.trim())
+            <input aria-label="Search Christo" placeholder="Search music, sermons, books..." value={search} onChange={event => setSearch(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && search.trim())
         navigate(`/explore?q=${encodeURIComponent(search.trim())}`); }}/>
           </label>
           {signedIn ? (<>

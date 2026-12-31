@@ -30,7 +30,7 @@ app.get("/api/health", (_req, res) => res.json({ success: true, data: { status: 
 app.get("/api/docs", (_req, res) => res.json({
     success: true,
     data: {
-        title: "Lakatz REST API",
+        title: "Christo REST API",
         version: "1.0",
         authentication: "Bearer JWT access token",
         routeGroups: {
@@ -52,6 +52,6 @@ app.use("/api/uploads", uploadRouter);
 app.use((_req, res) => res.status(404).json({ success: false, error: { code: "NOT_FOUND", message: "Route not found" } }));
 app.use(errorHandler);
 if (process.env.NODE_ENV !== "test") {
-    app.listen(port, () => console.log(`Lakatz API listening on port ${port}`));
+    app.listen(port, () => console.log(`Christo API listening on port ${port}`));
 }
 export { app };

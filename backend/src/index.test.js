@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { app } from "./index.js";
-describe("Lakatz API", () => {
+describe("Christo API", () => {
     it("reports a healthy status", async () => {
         const response = await request(app).get("/api/health");
         expect(response.status).toBe(200);

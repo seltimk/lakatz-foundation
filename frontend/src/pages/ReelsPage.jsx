@@ -40,7 +40,7 @@ export default function ReelsPage() {
       {isLoading && <div className="reel-stage skeleton"/>}
       {data?.map(reel => (<article className="reel-stage" key={reel.id}>
           <video src={reel.videoUrl} muted loop playsInline aria-label={reel.title} onMouseEnter={event => event.currentTarget.play()} onMouseLeave={event => event.currentTarget.pause()}/>
-          <div className="reel-copy"><strong>{reel.creator?.name || "Lakatz Community"}</strong><h2>{reel.title}</h2><p>{reel.description}</p></div>
+          <div className="reel-copy"><strong>{reel.creator?.name || "Christo Community"}</strong><h2>{reel.title}</h2><p>{reel.description}</p></div>
           <MediaFeedback resourceType="reel" resourceId={reel.id} resourceIds={data?.map(item => item.id)} variant="reel" />
           <div className="reel-actions">
             <button aria-label="Share" onClick={() => void shareReel(reel)}><Send /><span>Share</span></button><button aria-label="Save" onClick={requireAccount}><Bookmark /><span>Save</span></button>

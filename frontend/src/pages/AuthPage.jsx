@@ -28,7 +28,7 @@ export default function AuthPage() {
     }
   }
   return (<main className="auth-page">
-    <section className="auth-brand"><span className="brand-mark">L</span><h1>Lakatz</h1><p>Faith, music and teaching — beautifully together.</p></section>
+    <section className="auth-brand"><span className="brand-mark">C</span><h1>Christo</h1><p>Faith, music and teaching — beautifully together.</p></section>
     <section className="auth-card">
       <h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2>
       {error && <div className="form-error" role="alert">{error}</div>}
