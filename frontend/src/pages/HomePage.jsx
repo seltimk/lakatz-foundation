@@ -12,7 +12,7 @@ export default function HomePage() {
       <section className="welcome">
         <div>
           <p className="eyebrow">Your daily quiet place</p>
-          <h1>{greeting}, Seltim.</h1>
+          <h1>{greeting}, {profile.name}.</h1>
           <p>Find something that strengthens your spirit today.</p>
         </div>
         <button className="primary-button"><Play size={17} fill="currentColor" /> Continue listening</button>
