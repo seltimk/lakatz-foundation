@@ -19,7 +19,14 @@ export default function ProfilePage() {
         navigate("/");
     }
     return (<div className="page">
-      <div className="profile-header"><div className="profile-avatar">{profile?.name?.slice(0, 1).toUpperCase() || "U"}</div><div><p className="eyebrow">@{profile?.username || "member"}</p><h1>{profile?.name || "Lakatz member"}</h1><p>{profile?.bio || "Faith, family and good music."}</p></div><button className="secondary-button"><Settings size={16}/> Edit profile</button><button className="secondary-button" onClick={() => void logout()}>Sign out</button></div>
-      <div className="profile-actions"><NavLink to="/library">My Library</NavLink><NavLink to="/church"><Shield size={16}/> Church workspace</NavLink></div>
+        <div className="profile-header">
+            <div className="profile-avatar">{profile?.name?.slice(0, 1).toUpperCase() || "U"}</div>
+            <div>
+                <p className="eyebrow">@{profile?.username || "member"}</p>
+                <h1>{profile?.name || "Christo member"}</h1><p>{profile?.bio || "Faith, family and good music."}</p>
+            </div><button className="secondary-button"><Settings size={16} /> Edit profile</button><button className="secondary-button" onClick={() => void logout()}>Sign out</button></div>
+        <div className="profile-actions">
+            <NavLink to="/library">My Library</NavLink><NavLink to="/church"><Shield size={16} /> Church workspace</NavLink>
+        </div>
     </div>);
 }
