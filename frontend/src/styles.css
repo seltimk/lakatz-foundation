@@ -209,3 +209,122 @@
   .dashboard-nav { @apply grid-cols-2; }
   .stat-grid { @apply grid-cols-2; }
 }
+
+
+  .dashboard-nav button.active {
+    @apply bg-surface text-white;
+  }
+
+  .admin-success {
+    @apply mb-3 rounded-lg border border-[#245b3c] bg-[#10251a] px-3 py-3 text-[#9de4b5];
+  }
+
+  .church-list {
+    @apply flex flex-col gap-2;
+  }
+
+  .church-list-item {
+    @apply flex items-center justify-between gap-3 rounded-xl border border-border bg-[#08090a] p-4;
+  }
+
+  .church-list-item h3 {
+    @apply mb-1 mt-0 text-base text-ink;
+  }
+
+  .church-list-item p {
+    @apply mb-1 text-sm text-muted;
+  }
+
+  .church-list-item span {
+    @apply text-xs text-muted;
+  }
+
+  .church-review-heading {
+    @apply my-5 border-b border-border pb-4;
+  }
+
+  .church-review-heading h2 {
+    @apply mb-3;
+  }
+
+  .status-badge {
+    @apply inline-flex rounded-full border border-border px-3 py-1 text-xs font-bold;
+  }
+
+  .status-badge.pending {
+    @apply border-[#80652a] text-[#e7c477];
+  }
+
+  .status-badge.verified {
+    @apply border-[#245b3c] text-[#9de4b5];
+  }
+
+  .status-badge.rejected {
+    @apply border-[#803737] text-[#ff9999];
+  }
+
+  .church-details {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .church-details div {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .church-details span {
+    @apply text-xs text-muted;
+  }
+
+  .church-details strong {
+    @apply break-words text-sm text-ink;
+  }
+
+  .church-description {
+    @apply mt-5 border-t border-border pt-4;
+  }
+
+  .church-description h3 {
+    @apply mb-2 text-base;
+  }
+
+  .church-description p {
+    @apply whitespace-pre-wrap text-sm text-muted;
+  }
+
+  .church-description pre {
+    @apply overflow-x-auto rounded-lg bg-surface p-3 text-xs;
+  }
+
+  .verification-actions {
+    @apply mt-6 border-t border-border pt-5;
+  }
+
+  .verification-actions label {
+    @apply mb-2 block text-sm font-bold;
+  }
+
+  .verification-actions textarea {
+    @apply w-full resize-y rounded-xl border border-border bg-[#08090a] p-3 text-ink;
+  }
+
+  .verification-buttons {
+    @apply mt-3 flex flex-wrap gap-3;
+  }
+
+  .reject-button {
+    @apply inline-flex h-[42px] items-center justify-center gap-2 rounded-full border border-[#803737] bg-[#350b0b] px-4 font-bold text-[#ff9999];
+  }
+
+  .verification-buttons button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  @media (max-width: 560px) {
+    .church-details {
+      @apply grid-cols-1;
+    }
+
+    .church-list-item {
+      @apply flex-wrap;
+    }
+  }
