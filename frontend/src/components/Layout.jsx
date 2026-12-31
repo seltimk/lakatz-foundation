@@ -44,7 +44,7 @@ export default function Layout() {
           </label>
           {signedIn ? (<>
               <NavLink to="/profile" className="icon-button" aria-label="Notifications"><Bell size={19}/></NavLink>
-              <NavLink to="/profile" className="avatar" aria-label="Account">S</NavLink>
+              <NavLink to="/profile" className="avatar" aria-label="Account"> {profile?.name?.slice(0, 1).toUpperCase() || "U"}</NavLink>
             </>) : (<NavLink to="/auth" className="sign-in-button">Sign in</NavLink>)}
         </header>
         <Outlet />
