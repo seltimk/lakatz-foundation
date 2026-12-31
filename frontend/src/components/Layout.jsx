@@ -14,7 +14,10 @@ const navigation = [
   { to: "/library", label: "My Library", icon: Library }
 ];
 export default function Layout() {
+  
+  
   const signedIn = Boolean(localStorage.getItem("lakatz_access"));
+
   const profile = useQuery({
     queryKey: ["profile"],
     queryFn: () => api("/api/auth/me"),
@@ -27,7 +30,6 @@ export default function Layout() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const current = player.queue[player.currentIndex];
-  const signedIn = Boolean(localStorage.getItem("lakatz_access"));
   return (<div className="app-shell">
     <aside className="sidebar">
       <NavLink to="/" className="brand" aria-label="Christo home">
