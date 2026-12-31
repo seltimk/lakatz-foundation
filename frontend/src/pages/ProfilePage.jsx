@@ -20,7 +20,9 @@ export default function ProfilePage() {
     }
     return (<div className="page">
         <div className="profile-header">
-            <div className="profile-avatar">{  profile.bio || "U" }</div>
+            <div className="profile-avatar">
+                {profile?.name?.slice(0, 1).toUpperCase() || "U"}
+            </div>
             <div>
                 <p className="eyebrow">@{profile?.username || "member"}</p>
                 <h1>{profile?.name || "Christo member"}</h1><p>{profile?.bio || "Faith, family and good music."}</p>
