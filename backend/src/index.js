@@ -52,6 +52,6 @@ app.use("/api/uploads", uploadRouter);
 app.use((_req, res) => res.status(404).json({ success: false, error: { code: "NOT_FOUND", message: "Route not found" } }));
 app.use(errorHandler);
 if (process.env.NODE_ENV !== "test") {
-    app.listen(port, () => console.log(`Lakatz API listening on http://localhost:${port}`));
+    app.listen(port, () => console.log(`Lakatz API listening on port ${port}`));
 }
 export { app };
