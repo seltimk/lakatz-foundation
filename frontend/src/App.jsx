@@ -28,6 +28,6 @@ export default function App() {
         <Route path="/church" element={<ProtectedRoute roles={["CHURCH_OWNER", "CHURCH_ADMIN", "CHURCH_EDITOR", "CHURCH_CONTENT_MANAGER", "PLATFORM_ADMIN", "SUPER_ADMIN"]}><ChurchDashboard /></ProtectedRoute>}/>
         <Route path="/admin" element={<ProtectedRoute roles={["PLATFORM_ADMIN", "SUPER_ADMIN"]}><AdminDashboard /></ProtectedRoute>}/>
       </Route>
-      <Route path="*" element={<NotFoundPage/>}/>
+      <Route path="*" element={<NotFoundPage />}/>
     </Routes>);
 }
